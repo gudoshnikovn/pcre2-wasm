@@ -35,9 +35,19 @@
     "regexp",
     "wasm",
     "webassembly",
-    "pcre"
+    "pcre",
+    "regular-expression",
+    "regular-expressions",
+    "typescript",
+    "nodejs",
+    "browser",
+    "react"
   ],
   "license": "MIT",
+  "homepage": "https://github.com/gudoshnikovn/pcre2-wasm#readme",
+  "bugs": {
+    "url": "https://github.com/gudoshnikovn/pcre2-wasm/issues"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/gudoshnikovn/pcre2-wasm"
