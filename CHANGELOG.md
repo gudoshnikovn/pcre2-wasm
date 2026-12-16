@@ -2,10 +2,33 @@
 
 ## 10.50.0
 
-PCRE2 updated from 10.49 to 10.50 ([upstream ChangeLog](https://github.com/PCRE2Project/pcre2/blob/pcre2-10.50/ChangeLog)).
-The API of this package is unchanged. Most of the upstream changes are in the JIT, pcre2test,
-pcre2grep and the POSIX API, which are not part of this build. One visible change: the message
-for `PCRE2_ERROR_NULL` is now "NULL argument passed".
+PCRE2 updated from 10.49 to 10.50 ([upstream release](https://github.com/PCRE2Project/pcre2/releases/tag/pcre2-10.50),
+[ChangeLog](https://github.com/PCRE2Project/pcre2/blob/pcre2-10.50/ChangeLog)). The API of this package
+is unchanged. **Upgrading is recommended:** the release has security fixes in code this package uses.
+
+### Security
+
+- Heap buffer overflows in `pcre2_compile()` from integer overflows on platforms with a 32-bit
+  `size_t`, which includes WebAssembly (GHSA-33wj-pvmj-x8j8, GHSA-v3wh-xwxv-7vgr,
+  GHSA-q7wc-m69v-h7mm), and from length accounting errors (GHSA-x6g7-56qr-5xwv).
+- Heap corruption and wrong results in `pcre2_match()` for some open-ended repeats of assertions
+  (GHSA-x6q9-rrjj-fq64).
+- Out-of-bounds reads in `pcre2_match()` when lookbehind assertions decode UTF characters
+  (GHSA-9j6p-q2hq-x8g6) and when backtracking in UTF mode (#1102).
+
+### Matching fixes
+
+- Recursive patterns could fail to match when backtracking after the recursive call (#1034).
+- `(*ACCEPT)` in a subroutine called from an assertion, or in a group called with a list of
+  captures to return, could give wrong results or an internal error (#1008, #1045).
+- Two different negated Unicode properties (`\P`) could cause missed matches (#1112).
+- Wrong capture offsets when backtracking in UTF mode (#1102).
+- In a global replacement, a `\Q` without `\E` in the replacement leaked into the next match (#1065).
+
+### Other
+
+- Error messages: `PCRE2_ERROR_NULL` is now "NULL argument passed"; two messages were corrected;
+  some malformed UTF-8 errors have different codes (not reachable from JavaScript strings).
 
 ## 10.49.3
 
