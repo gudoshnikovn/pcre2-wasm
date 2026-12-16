@@ -1,5 +1,12 @@
 # Changelog
 
+## 10.50.0
+
+PCRE2 updated from 10.49 to 10.50 ([upstream ChangeLog](https://github.com/PCRE2Project/pcre2/blob/pcre2-10.50/ChangeLog)).
+The API of this package is unchanged. Most of the upstream changes are in the JIT, pcre2test,
+pcre2grep and the POSIX API, which are not part of this build. One visible change: the message
+for `PCRE2_ERROR_NULL` is now "NULL argument passed".
+
 ## 10.49.3
 
 Bug fixes and more PCRE2 options. Two fixes change results, so check **Behaviour changes**
