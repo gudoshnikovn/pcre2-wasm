@@ -1,6 +1,6 @@
 SHELL := /bin/bash
 
-PCRE2_VERSION := 10.49
+PCRE2_VERSION := 10.50
 # Installed into emsdk/ by `make setup` (locally and in CI)
 EMSDK_VERSION := 6.0.11
 
